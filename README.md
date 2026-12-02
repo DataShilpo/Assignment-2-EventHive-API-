@@ -1,12 +1,28 @@
-# 🎉 EventHive API
+# 🎉 EventHive API - Event & Ticket Booking Platform API
 
-Event & Ticket Booking Platform backend — Node.js 22, Express 5, TypeScript (strict), PostgreSQL with the native `pg` driver (raw parameterized SQL, **no ORM**).
+> **Assignment 2 submission** — a scalable, modular backend for managing community events,
+> ticket reservations with seat-count inventory, and role-based event organization.
 
 ## 🔗 Links
 
-- **Live Deployment:** _add your URL here_
-- **GitHub Repo:** _add your URL here_
-- **Interview Video:** _add your Google Drive / YouTube (Unlisted) link here_
+- **Live Deployment:** https://assignment-2-event-hive-api.vercel.app
+- **GitHub Repo:** https://github.com/DataShilpo/Assignment-2-EventHive-API-
+- **Interview Video:** (https://drive.google.com/drive/folders/1g_UBb8OqX1WraIwqYh3nx3DMe75ADwld?usp=sharing)
+
+## 📌 Project Overview
+
+EventHive exposes 10 REST endpoints, covering three modules:
+
+- **Auth** — register (attendee/organizer) and log in with JWT.
+- **Events** — organizers create/update/delete their own events; everyone can browse/search.
+- **Bookings** — any authenticated user books tickets with automatic seat validation,
+  sees their own booking history, and cancels bookings (seats are returned).
+
+Architecture is **feature-based & layered** (`route → controller → service → repository`) with a
+centralized error handler (`AppError`) and JWT auth middleware that accepts both
+`Authorization: Bearer <token>` and `Authorization: <token>`.
+
+---
 
 ## ✨ Features
 
@@ -35,7 +51,7 @@ Other scripts:
 ```bash
 npm run build && npm start       # compile and run the production build
 npm run typecheck                # TypeScript check only
-npm run db:reset -- --yes        # DELETE ALL DATA (tables stay) - e.g. before final submission
+npm run db:reset -- --yes        # DELETE ALL DATA (tables stay)
 npm run test:e2e                 # automated end-to-end test (needs an EMPTY database + running server)
 ```
 
@@ -148,6 +164,4 @@ Rules, in order: booking exists (`404`) → belongs to the caller (`403`) → no
   Add the environment variables `DATABASE_URL`, `JWT_SECRET` and `JWT_EXPIRES_IN`, then deploy.
 - The `pg` Pool is registered with `attachDatabasePool` from `@vercel/functions`, so idle connections are closed cleanly on Vercel's Fluid compute.
 
-## 🎤 Interview Video
 
-_Add the link and the 2 questions you answered here._
